@@ -1,0 +1,24 @@
+PR!NS — CONEXÃO COM SUPABASE (VERSÃO DE TESTE)
+
+1. Abra supabase-config.js e cole sua chave pública sb_publishable_ no campo anonKey. Não use a chave secret/service_role nem a senha do banco.
+2. O projeto já usa a URL https://tyjfasdvaniorvqqreca.supabase.co.
+3. Sirva a pasta por HTTP local (por exemplo, VS Code + Live Server). Não abra index.html diretamente por file://.
+4. Entre com sua conta de administradora.
+5. No SQL Editor, revise e execute sql/03_storage_editor_only.sql. Ele mantém leitura para autenticados e restringe upload/alteração/exclusão de imagens a admin/editor.
+6. Teste primeiro leitura, criação e edição de um registro de teste e upload de uma imagem pequena. Confira o resultado no Supabase antes de convidar as outras pessoas.
+
+NOTAS IMPORTANTES
+- Esta versão exige que o usuário exista no Supabase Auth e tenha perfil em public.profiles.
+- O código sincroniza integrantes, capítulos, músicas, álbuns, publicações, configurações visuais e painéis Pinterest.
+- O Storage é privado e as imagens são exibidas por URLs assinadas temporárias.
+- O código usa apenas a chave sb_publishable_ no navegador; as políticas RLS continuam sendo a segurança real.
+- A primeira inicialização pode enviar os dados de demonstração apenas para tabelas vazias. A sincronização não apaga registros desconhecidos do servidor: exclusões são limitadas aos IDs carregados nesta sessão e removidos pela interface.
+- O esquema atual não contém aniversário do integrante nem temporada do capítulo; esses dois campos da interface ainda não são persistidos no banco.
+- A sincronização entre contas ocorre pelo banco; para ver alterações feitas por outra pessoa, recarregue a página. Atualização em tempo real ainda não está habilitada.
+- A versão ainda requer teste no projeto real antes da publicação. Não convide os seis participantes nem publique ainda.
+
+
+CORREÇÃO DE SEGURANÇA DA SINCRONIZAÇÃO (v3)
+- A sincronização não compara a lista local com todos os IDs do servidor para apagar registros ausentes.
+- Apenas registros previamente carregados nesta sessão e removidos pela interface são candidatos à exclusão.
+- Ainda é obrigatório testar criação, edição, exclusão e upload no projeto Supabase antes da publicação.
